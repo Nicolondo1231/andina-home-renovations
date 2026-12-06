@@ -600,6 +600,10 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
 .qsubq { text-align: center; color: var(--steel); font-size: 1rem; margin: -4px 0 4px; }
 .qpane[data-step="3"] .qq { text-align: center; width: 100%; }
 .qmini { font-size: 0.82rem; color: var(--steel); text-align: center; }
+#quote.qhero::before { background: linear-gradient(180deg, rgba(10,8,7,.62) 0%, rgba(10,8,7,.38) 30%, rgba(10,8,7,.32) 55%, rgba(10,8,7,.6) 85%, rgba(10,8,7,.85) 100%); }
+#quote .qhero-lux img { object-position: 50% 35%; animation: qdrift 20s ease-out both; }
+#quote .qintro::before { display: none; }
+@media (min-width: 760px) { #quote .qhero-lux img { object-position: 50% 45%; } }
 </style>
 </head>
 <body>
@@ -679,8 +683,7 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
   </section>
 
   <section class="qhero" id="quote">
-    <div class="qhero-bg" aria-hidden="true"><img src="/images/dark-marble.webp" alt=""></div>
-    <div class="qhero-photo" aria-hidden="true"><img src="/images/calacatta.webp" alt=""></div>
+    <div class="qhero-bg qhero-lux" aria-hidden="true"><img src="/images/bath-luxury-bg.webp" alt="" fetchpriority="high"></div>
     <div class="qwrap">
       <div class="qintro">
         <div class="qtrust"><div class="qstars" role="img" aria-label="Rated 5 out of 5 stars">
