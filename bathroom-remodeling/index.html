@@ -613,6 +613,10 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
 .qtop .qpct { grid-column: 3; grid-row: 1; margin-left: 0; text-align: right; }
 .qq { text-align: center; width: 100%; }
 .qhint, .qsubq, .cal-label { text-align: center; }
+.qtext { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.qcall .wa-pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 9px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: rgba(10,8,7,.35); color: #fff; font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.35); transition: background .2s, border-color .2s; }
+.qcall .wa-pill svg { width: 17px; height: 17px; color: #25d366; }
+.qcall .wa-pill:hover { background: rgba(37,211,102,.15); border-color: #25d366; }
 </style>
 </head>
 <body>
@@ -820,7 +824,7 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
         </form>
       </div>
 
-      <p class="qcall">Questions? Call us at <a href="tel:+19733544488">(973) 354-4488</a></p>
+      <p class="qcall qtext">Questions? Text us at <a class="wa-pill" href="https://wa.me/19733544488?text=Hi!%20I%20have%20a%20question%20about%20a%20bathroom%20remodel." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.5-.7-2.4-1.6-.7-.6-1.1-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4.3-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4.1 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>(973) 354-4488</a></p>
       <div class="qbadges">
           <p class="qbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Licensed &amp; insured</p>
       </div>
