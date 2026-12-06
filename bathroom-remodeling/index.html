@@ -34,7 +34,7 @@
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Montserrat:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: a full-bleed slideshow of finished rooms under a roofline edge, then a dark espresso gallery where the services are the filters. Brushed copper (taken from the logo) marks anything you can tap. */
 :root {
@@ -44,11 +44,11 @@
   --ink-3: #322925;
   --stone: #ebe7e2;
   --paper: #f8f6f3;
-  --copper: #b8673b;
-  --copper-hi: #e2a479;
-  --copper-text: #93502b;
-  --metal: linear-gradient(115deg, #f2c7a3 0%, #cf8455 28%, #a1552c 52%, #d48f63 76%, #f0c19b 100%);
-  --metal-soft: linear-gradient(115deg, #c9774a 0%, #a85a31 50%, #c47a4f 100%);
+  --copper: #c9a13b;
+  --copper-hi: #e6c873;
+  --copper-text: #8a6a1c;
+  --metal: linear-gradient(115deg, #f8ecc0 0%, #dcb85e 28%, #a8832d 52%, #e3c46f 76%, #f9ebbd 100%);
+  --metal-soft: linear-gradient(115deg, #e6c76d 0%, #c9a03f 50%, #e4c46a 100%);
   --steel: #6e6761;
   --steel-light: #bcb4ad;
   --line: #dad3cc;
@@ -90,7 +90,7 @@ p { margin: 0; }
 .btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 28px; border-radius: 999px; font-family: var(--body); font-weight: 700; font-size: 1rem; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: color .2s, border-color .2s, transform .2s, box-shadow .2s; }
 .btn:hover { transform: translateY(-2px); }
 .btn svg { width: 20px; height: 20px; flex: none; }
-.btn-copper { background: var(--metal-soft); color: var(--white); box-shadow: 0 10px 26px -10px rgba(184,103,59,.7), inset 0 1px 0 rgba(255,255,255,.25); }
+.btn-copper { background: var(--metal-soft); color: #1c1715; box-shadow: 0 10px 26px -10px rgba(201,161,59,.7), inset 0 1px 0 rgba(255,255,255,.25); }
 .btn-copper::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(-120%); transition: transform .7s ease; }
 .btn-copper:hover::after { transform: translateX(120%); }
 .btn-ghost { border-color: rgba(255,255,255,.4); color: var(--white); background: rgba(255,255,255,.06); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
@@ -99,7 +99,7 @@ p { margin: 0; }
 .btn-dark:hover { background: var(--ink-3); }
 
 /* Header */
-.header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(20,17,16,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(226,164,121,.18); }
+.header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: rgba(20,17,16,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid rgba(230,200,115,.18); }
 .header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 78px; }
 .brand img { height: 54px; width: auto; }
 .nav { display: flex; align-items: center; gap: 32px; }
@@ -173,7 +173,7 @@ p { margin: 0; }
 .work-shell { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
 .jobs { display: grid; gap: 10px; }
 .job { position: relative; display: flex; align-items: center; gap: 16px; padding: 18px 20px; border-radius: var(--radius); border: 1px solid var(--line-dark); background: var(--ink-2); color: var(--white); font: 700 1.08rem var(--body); text-align: left; cursor: pointer; transition: border-color .25s, background .25s, transform .25s; }
-.job:hover { border-color: rgba(226,164,121,.5); transform: translateX(4px); }
+.job:hover { border-color: rgba(230,200,115,.5); transform: translateX(4px); }
 .job .ic { width: 30px; height: 30px; flex: none; color: var(--copper-hi); }
 .job .go { width: 18px; height: 18px; margin-left: auto; flex: none; color: var(--copper-hi); opacity: 0; transform: translateX(-6px); transition: opacity .25s, transform .25s; }
 .job[aria-pressed="true"] { background: linear-gradient(160deg, #3b2a20 0%, #241c18 100%); border-color: transparent; }
@@ -297,7 +297,7 @@ a.way-value:hover { color: var(--copper-hi); }
 .field label, .field legend { font-weight: 700; font-size: 0.95rem; }
 .field .opt { font-weight: 500; color: var(--steel); }
 .field input, .field textarea { width: 100%; font: 500 1.02rem var(--body); color: var(--ink); background: var(--white); border: 1.5px solid var(--line); border-radius: 10px; padding: 13px 14px; transition: border-color .2s, box-shadow .2s; }
-.field input:focus, .field textarea:focus { outline: none; border-color: var(--copper); box-shadow: 0 0 0 4px rgba(184,103,59,.15); }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--copper); box-shadow: 0 0 0 4px rgba(201,161,59,.15); }
 .field textarea { min-height: 110px; resize: vertical; }
 fieldset.field { border: 0; padding: 0; margin: 0; }
 .types { display: flex; flex-wrap: wrap; gap: 8px; position: relative; }
@@ -336,7 +336,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .qhero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse at 50% 20%, rgba(14,11,10,.15) 0%, rgba(14,11,10,.45) 70%), linear-gradient(180deg, rgba(14,11,10,0) 60%, rgba(14,11,10,.85) 100%); }
 .qwrap { position: relative; z-index: 2; width: 100%; max-width: 520px; margin-inline: auto; display: grid; gap: 22px; }
 .qintro { display: grid; gap: 10px; justify-items: center; text-align: center; }
-.qstars { display: flex; gap: 4px; color: #f3b56b; }
+.qstars { display: flex; gap: 4px; color: #f2c94c; }
 .qstars svg { width: 22px; height: 22px; filter: drop-shadow(0 2px 6px rgba(0,0,0,.4)); }
 .qfor { font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--copper-hi); }
 .qintro h1 { font-size: clamp(2.1rem, 9vw, 3.2rem); font-weight: 850; font-stretch: 110%; letter-spacing: -0.02em; text-shadow: 0 4px 24px rgba(0,0,0,.45); }
@@ -364,19 +364,19 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .qopt .chev { width: 18px; height: 18px; margin-left: auto; color: var(--steel-light); }
 .qopt:hover { border-color: var(--copper); }
 .qopt:active { transform: scale(.98); }
-.qopt.picked { border-color: var(--copper); background: #fbf1ea; }
+.qopt.picked { border-color: var(--copper); background: #fbf5e3; }
 .qopt.picked .chev { color: var(--copper); }
 .qlabel { font-weight: 700; font-size: 0.95rem; margin-top: 4px; }
 .qlabel .opt { font-weight: 500; color: var(--steel); }
 .qin { width: 100%; font: 500 1.08rem var(--body); color: var(--ink); background: var(--white); border: 1.5px solid var(--line); border-radius: 12px; padding: 15px 14px; transition: border-color .2s, box-shadow .2s; }
-.qin:focus { outline: none; border-color: var(--copper); box-shadow: 0 0 0 4px rgba(184,103,59,.15); }
+.qin:focus { outline: none; border-color: var(--copper); box-shadow: 0 0 0 4px rgba(201,161,59,.15); }
 .qin.bad { border-color: #b3261e; }
 textarea.qin { resize: vertical; min-height: 110px; }
 .qzip { font-size: 1.5rem; letter-spacing: 0.3em; text-align: center; font-variant-numeric: tabular-nums; }
 .qrow { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; align-items: end; }
 .qrow > div { display: grid; gap: 10px; min-width: 0; }
 .qerr { color: #b3261e; font-size: 0.9rem; font-weight: 600; }
-.qnote { display: flex; gap: 10px; align-items: flex-start; background: #fbf1ea; border: 1px solid #ecd2c0; border-radius: 12px; padding: 12px 14px; font-size: 0.92rem; color: var(--copper-text); font-weight: 600; line-height: 1.45; }
+.qnote { display: flex; gap: 10px; align-items: flex-start; background: #fbf5e3; border: 1px solid #eadbb0; border-radius: 12px; padding: 12px 14px; font-size: 0.92rem; color: var(--copper-text); font-weight: 600; line-height: 1.45; }
 .qnote svg { width: 20px; height: 20px; flex: none; margin-top: 1px; }
 .qnext { width: 100%; margin-top: 8px; min-height: 56px; font-size: 1.08rem; }
 .qnext[disabled] { opacity: .6; cursor: wait; }
@@ -409,7 +409,7 @@ body.in-quote .mbar { transform: translateY(110%); }
 .qtrust { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; }
 .qtrusted { font-weight: 600; font-size: 0.95rem; color: #e2dbd4; }
 .qtrusted b { color: var(--white); font-weight: 800; }
-.qbadge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(226,164,121,.45); color: var(--white); font-weight: 700; font-size: 0.9rem; }
+.qbadge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(230,200,115,.45); color: var(--white); font-weight: 700; font-size: 0.9rem; }
 .qbadge svg { width: 18px; height: 18px; color: var(--copper-hi); }
 
 /* Calacatta marble wall behind the headline, fading into the dark marble behind the form */
@@ -419,11 +419,11 @@ body.in-quote .mbar { transform: translateY(110%); }
 @media (min-width: 760px) { .qhero-photo { height: 760px; } }
 .qhero::before { z-index: 0; }
 .qintro h1, .qsub, .qtrusted, .qfor { text-shadow: 0 2px 10px rgba(0,0,0,.55); }
-.qintro h1 .metal-text { background: linear-gradient(115deg, #ffe2c8 0%, #f2b184 35%, #e39561 60%, #f7c9a4 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 2px 4px rgba(0,0,0,.5)); text-shadow: none; }
+.qintro h1 .metal-text { background: linear-gradient(115deg, #fbefc4 0%, #ecd081 35%, #d4ab48 60%, #f6e3a1 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 2px 4px rgba(0,0,0,.5)); text-shadow: none; }
 /* Stronger contrast for the small header lines */
 .qintro { position: relative; }
 .qintro::before { content: ""; position: absolute; inset: -18px -24px; z-index: -1; background: radial-gradient(ellipse at 50% 50%, rgba(10,8,7,.55) 0%, rgba(10,8,7,.3) 55%, rgba(10,8,7,0) 75%); pointer-events: none; }
-.qfor { color: #ffc99f; font-size: 0.8rem; letter-spacing: 0.13em; font-weight: 800; text-shadow: 0 1px 2px rgba(0,0,0,.85), 0 2px 10px rgba(0,0,0,.6); }
+.qfor { color: #f3d98b; font-size: 0.8rem; letter-spacing: 0.13em; font-weight: 800; text-shadow: 0 1px 2px rgba(0,0,0,.85), 0 2px 10px rgba(0,0,0,.6); }
 .qsub { color: #ffffff; font-weight: 500; font-size: 1.05rem; text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 2px 12px rgba(0,0,0,.65); }
 .qtrusted { color: #ffffff; text-shadow: 0 1px 2px rgba(0,0,0,.9), 0 2px 10px rgba(0,0,0,.6); }
 /* Lighter shadows: let more of the white marble show */
@@ -464,22 +464,22 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
 .ty-head h1 { font-size: clamp(1.9rem, 8vw, 2.9rem); font-weight: 850; font-stretch: 110%; letter-spacing: -0.02em; text-shadow: 0 1px 3px rgba(0,0,0,.45); }
 .ty-sub { color: #ffffff; font-size: 1.05rem; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
 .ty-watch { display: grid; justify-items: center; gap: 6px; margin-top: 4px; }
-.ty-before { font-family: var(--display); font-stretch: 112%; font-weight: 800; font-size: 1.35rem; color: #ffc99f; text-align: center; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
-.ty-arrow { width: 34px; height: 34px; color: #ffc99f; animation: tybounce 1.3s ease-in-out infinite; }
+.ty-before { font-family: var(--display); font-stretch: 112%; font-weight: 800; font-size: 1.35rem; color: #f3d98b; text-align: center; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.ty-arrow { width: 34px; height: 34px; color: #f3d98b; animation: tybounce 1.3s ease-in-out infinite; }
 .ty-arrow svg { width: 100%; height: 100%; }
 @keyframes tybounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
-.ty-video { position: relative; width: 100%; aspect-ratio: 9 / 16; max-height: 78svh; margin-inline: auto; border-radius: 18px; overflow: hidden; background: #0d0b0a; border: 1.5px solid rgba(226,164,121,.45); box-shadow: 0 30px 70px -20px rgba(0,0,0,.8); }
+.ty-video { position: relative; width: 100%; aspect-ratio: 9 / 16; max-height: 78svh; margin-inline: auto; border-radius: 18px; overflow: hidden; background: #0d0b0a; border: 1.5px solid rgba(230,200,115,.45); box-shadow: 0 30px 70px -20px rgba(0,0,0,.8); }
 .ty-video.wide { aspect-ratio: 16 / 9; max-height: none; }
 .ty-video iframe, .ty-video video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
-.ty-video-ph { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 24px; text-align: center; background: radial-gradient(ellipse at 50% 40%, rgba(184,103,59,.25), rgba(13,11,10,0) 70%); }
+.ty-video-ph { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 24px; text-align: center; background: radial-gradient(ellipse at 50% 40%, rgba(201,161,59,.25), rgba(13,11,10,0) 70%); }
 .ty-video-ph p { color: #ffffff; font-weight: 700; font-size: 1.1rem; max-width: 22ch; line-height: 1.35; }
-.ty-play { width: 76px; height: 76px; border-radius: 50%; background: var(--metal-soft); color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 10px rgba(184,103,59,.18); }
+.ty-play { width: 76px; height: 76px; border-radius: 50%; background: var(--metal-soft); color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 10px rgba(201,161,59,.18); }
 .ty-play svg { width: 34px; height: 34px; margin-left: 4px; }
 .ty-wa { width: 100%; min-height: 58px; background: #25d366; color: #0b2915; font-size: 1.05rem; box-shadow: 0 10px 26px -10px rgba(37,211,102,.6); }
 .ty-wa:hover { background: #2ee374; }
 .ty-wa svg { width: 22px; height: 22px; }
 @media (min-width: 760px) { .ty-video { max-width: 420px; } .ty-video.wide { max-width: none; } }
-.ty-head h1 .metal-text { background: linear-gradient(115deg, #ffe2c8 0%, #f2b184 35%, #e39561 60%, #f7c9a4 100%); -webkit-background-clip: text; background-clip: text; text-shadow: none; }
+.ty-head h1 .metal-text { background: linear-gradient(115deg, #fbefc4 0%, #ecd081 35%, #d4ab48 60%, #f6e3a1 100%); -webkit-background-clip: text; background-clip: text; text-shadow: none; }
 .ty-wa { padding: 0 14px; font-size: 0.98rem; white-space: nowrap; gap: 8px; }
 
 /* Booking calendar */
@@ -496,7 +496,7 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
 .cal-time { min-height: 50px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--white); color: var(--ink); font: 700 1rem var(--body); cursor: pointer; transition: border-color .2s, background .2s, color .2s, transform .15s; -webkit-tap-highlight-color: transparent; }
 .cal-time:hover { border-color: var(--copper); color: var(--copper-text); }
 .cal-time:active { transform: scale(.97); }
-.cal-time.picked { background: var(--metal-soft); border-color: transparent; color: var(--white); }
+.cal-time.picked { background: var(--metal-soft); border-color: transparent; color: #1c1715; }
 .cal-times.busy .cal-time:not(.picked) { opacity: .45; pointer-events: none; }
 .cal-times.busy .cal-time.picked { pointer-events: none; }
 .ty-appt { display: flex; align-items: center; gap: 14px; text-align: left; background: rgba(250,248,245,.96); color: var(--ink); border-radius: 16px; padding: 14px 18px; width: 100%; box-shadow: 0 20px 50px -20px rgba(0,0,0,.7); }
@@ -513,7 +513,7 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
 .ty-num-ic { width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--metal-soft); color: #fff; display: grid; place-items: center; }
 .ty-num-ic svg { width: 20px; height: 20px; }
 .ty-options { display: grid; gap: 12px; }
-.ty-options .ty-step { text-align: center; color: #ffc99f; }
+.ty-options .ty-step { text-align: center; color: #f3d98b; }
 .ty-book { width: 100%; min-height: 58px; font-size: 1.05rem; }
 .ty-next .ty-wa { margin-top: 4px; }
 .rv-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
@@ -522,7 +522,7 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
 @media (min-width: 900px) { .rv-slide { flex-basis: calc((100% - 16px) / 2); } }
 .rv-slide img { width: 100%; height: auto; aspect-ratio: 1400 / 788; object-fit: cover; display: block; }
 .rv-body { padding: 18px 20px 22px; display: grid; gap: 10px; }
-.rv-body .stars { display: flex; gap: 3px; color: #e0953f; }
+.rv-body .stars { display: flex; gap: 3px; color: #d4a52c; }
 .rv-body .stars svg { width: 18px; height: 18px; }
 .rv-body blockquote { margin: 0; font-size: 1.05rem; line-height: 1.5; color: var(--ink); font-weight: 500; }
 .rv-body figcaption { color: var(--steel); font-size: 0.92rem; }
@@ -553,12 +553,12 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
 .ba-card { margin: 0; display: grid; gap: 12px; }
 .ba-card img { width: 100%; height: auto; aspect-ratio: 900 / 1240; object-fit: cover; border-radius: 16px; box-shadow: 0 30px 60px -28px rgba(0,0,0,.8); background: var(--ink-2); }
 .ba-card figcaption { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--white); font-weight: 700; font-size: 1.05rem; }
-.ba-card figcaption .stars { color: #f3b56b; }
+.ba-card figcaption .stars { color: #f2c94c; }
 .ba-card figcaption .stars svg { width: 16px; height: 16px; }
 .ba-head { justify-items: center; text-align: center; }
 .ba-head { gap: 18px; }
 .ba-rule { display: block; width: 72px; height: 2px; border-radius: 2px; background: var(--metal); }
-.ba-stars { display: flex; gap: 6px; color: #f3b56b; }
+.ba-stars { display: flex; gap: 6px; color: #f2c94c; }
 .ba-stars svg { width: 20px; height: 20px; }
 .ba-cta { margin-top: 34px; display: flex; justify-content: center; }
 .founders .wrap { display: grid; gap: 36px; }
@@ -572,7 +572,7 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
 .checks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
 .checks li { display: flex; align-items: center; gap: 14px; background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; animation: rise .5s ease both; }
 .checks li:nth-child(2) { animation-delay: .08s; } .checks li:nth-child(3) { animation-delay: .16s; } .checks li:nth-child(4) { animation-delay: .24s; } .checks li:nth-child(5) { animation-delay: .32s; }
-.checks .chk { width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--metal-soft); color: #fff; display: grid; place-items: center; box-shadow: 0 6px 14px -6px rgba(184,103,59,.7); }
+.checks .chk { width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--metal-soft); color: #fff; display: grid; place-items: center; box-shadow: 0 6px 14px -6px rgba(201,161,59,.7); }
 .checks .chk svg { width: 18px; height: 18px; }
 .checks b { display: block; font-family: var(--display); font-stretch: 108%; font-size: 1.08rem; }
 .checks small { display: block; color: var(--steel); font-size: 0.9rem; }
@@ -591,6 +591,15 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
 .final-cta .btn { min-width: 260px; }
 .final-cta .call { color: var(--steel-light); }
 .final-cta .call a { color: var(--white); font-weight: 700; }
+.qintro h1 { font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif; font-stretch: 100%; font-weight: 800; letter-spacing: -0.015em; line-height: 1.08; }
+.qfor { font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif; font-stretch: 100%; font-weight: 700; letter-spacing: 0.14em; }
+.qintro h1 .metal-text { background: linear-gradient(115deg, #fbefc4 0%, #ecd081 35%, #d4ab48 60%, #f6e3a1 100%); -webkit-background-clip: text; background-clip: text; }
+.qsub.qcta { font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 700; font-size: 1.2rem; color: #ffffff; }
+.qin-stack { display: grid; gap: 10px; }
+.qin-stack .qin { padding: 15px 16px; }
+.qsubq { text-align: center; color: var(--steel); font-size: 1rem; margin: -4px 0 4px; }
+.qpane[data-step="3"] .qq { text-align: center; width: 100%; }
+.qmini { font-size: 0.82rem; color: var(--steel); text-align: center; }
 </style>
 </head>
 <body>
@@ -679,7 +688,7 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
         </div><span class="qtrusted">Trusted by <b>100+</b> homeowners</span></div>
         <p class="qfor">For New Jersey homeowners</p>
         <h1>Get your <span class="metal-text">luxury bathroom</span> quote</h1>
-        <p class="qsub">We’ll schedule a free in-person estimate, price your project, and build the bathroom of your dreams.</p>
+        <p class="qsub qcta">Get your free estimate <span aria-hidden="true">👇</span></p>
         <p class="qbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Licensed &amp; insured</p>
       </div>
 
@@ -736,17 +745,19 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
 
           <!-- Step 3: contact, then the form is submitted -->
           <fieldset class="qpane" data-step="3">
-            <legend class="qq">Where should we contact you?</legend>
-            <label class="qlabel" for="q-name">Full name</label>
-            <input class="qin" id="q-name" name="name" autocomplete="name">
-            <p class="qerr" id="err-name" hidden></p>
-            <label class="qlabel" for="q-phone">Phone number</label>
-            <input class="qin" id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(201) 555-0123">
-            <p class="qerr" id="err-phone" hidden></p>
-            <p class="qnote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Please use a phone number that works. We’ll contact you there about your estimate.</p>
-            <label class="qlabel" for="q-email">Email</label>
-            <input class="qin" id="q-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com">
-            <p class="qerr" id="err-email" hidden></p>
+            <legend class="qq">Let’s talk about your bathroom.</legend>
+            <p class="qsubq">How can we reach you?</p>
+            <div class="qin-stack">
+              <input class="qin" id="q-name" name="name" autocomplete="name" placeholder="Full name" aria-label="Full name">
+              <p class="qerr" id="err-name" hidden></p>
+              <input class="qin" id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Phone number" aria-label="Phone number">
+              <p class="qerr" id="err-phone" hidden></p>
+              <input class="qin" id="q-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Email" aria-label="Email">
+              <p class="qerr" id="err-email" hidden></p>
+              <input class="qin" id="q-city" name="city" autocomplete="address-level2" placeholder="City" aria-label="City">
+              <p class="qerr" id="err-city" hidden></p>
+            </div>
+            <p class="qmini">Use a phone number that works. We’ll contact you there.</p>
             <button type="button" class="btn btn-copper qnext" data-next="3">Submit form</button>
             <input type="text" name="_honey" class="qhp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <p class="qerr" id="err-lead" hidden></p>
@@ -880,7 +891,7 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
         <h2>Three simple steps.</h2>
       </div>
       <div class="steps">
-        <div class="step"><span class="step-n metal-text">1</span><h3>Book online</h3><p>Answer a few quick questions above and pick a day and time. It takes about a minute.</p></div>
+        <div class="step"><span class="step-n metal-text">1</span><h3>Send the form</h3><p>Answer 3 quick questions above. It takes about 30 seconds, and we’ll call or text you to set up your free estimate.</p></div>
         <div class="step"><span class="step-n metal-text">2</span><h3>Walkthrough &amp; estimate</h3><p>We visit your home, listen to what you want, and give you a clear written estimate with no surprises.</p></div>
         <div class="step"><span class="step-n metal-text">3</span><h3>We build it</h3><p>We keep you updated as the work goes, keep the site tidy, and walk you through the finished space.</p></div>
       </div>
@@ -908,7 +919,7 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
     <div class="wrap">
       <p class="eyebrow">Free in-home estimate</p>
       <h2>Ready for your <span class="metal-text">new bathroom?</span></h2>
-      <p class="lede">Book your free in-person estimate in about a minute.</p>
+      <p class="lede">Get your free estimate in about 30 seconds.</p>
       <a class="btn btn-copper" href="#quote">Book my free estimate</a>
       <p class="call">Or call us at <a href="tel:+19733544488">(973) 354-4488</a></p>
     </div>
@@ -1171,7 +1182,7 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
     phone.value = d.length > 6 ? "(" + d.slice(0, 3) + ") " + d.slice(3, 6) + "-" + d.slice(6) : d.length > 3 ? "(" + d.slice(0, 3) + ") " + d.slice(3) : d;
     err("phone", "");
   });
-  ["street", "name", "email"].forEach(function (id) { $("q-" + id).addEventListener("input", function () { err(id, ""); }); });
+  ["street", "name", "email", "city"].forEach(function (id) { $("q-" + id).addEventListener("input", function () { err(id, ""); }); });
 
   function validate(n) {
     if (n === "b1") {
@@ -1183,7 +1194,8 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
       var okPhone = err("phone", phone.value.replace(/\D/g, "").length === 10 ? "" : "Please enter a 10-digit phone number.");
       var em = $("q-email").value.trim();
       var okEmail = err("email", /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em) ? "" : "Please enter a valid email address.");
-      return okName && okPhone && okEmail;
+      var okCity = err("city", $("q-city").value.trim().length < 2 ? "Please enter your city." : "");
+      return okName && okPhone && okEmail && okCity;
     }
     return true;
   }
@@ -1204,7 +1216,7 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
     return {
       name: $("q-name").value.trim(), phone: phone.value, email: $("q-email").value.trim(),
       project: lead.project === "Other" ? "bathroom project" : lead.project,
-      answers: (lead.project === "Other" ? [["Type of project", "Other"]] : []).concat([["Timeline", lead.timeline || "Not selected"]]).concat(addr ? [["Address", addr]] : []),
+      answers: (lead.project === "Other" ? [["Type of project", "Other"]] : []).concat([["Timeline", lead.timeline || "Not selected"], ["City", $("q-city").value.trim()]]).concat(addr ? [["Address", addr]] : []),
       source: "Landing VSL", page: "Bathroom remodeling landing", utm: UTM
     };
   }
@@ -1222,7 +1234,7 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
     var data = {
       "Project": lead.project || "Not selected",
       "Timeline": lead.timeline || "Not selected",
-      "Name": name, "Phone": phone.value, "Email": $("q-email").value.trim(),
+      "Name": name, "Phone": phone.value, "Email": $("q-email").value.trim(), "City": $("q-city").value.trim(),
       "Page": "Bathroom remodeling quote",
       "_subject": "New bathroom lead: " + name + " (" + (lead.project || "Bathroom") + ")",
       "_template": "table", "_captcha": "false", "_replyto": $("q-email").value.trim()
@@ -1322,6 +1334,7 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
       "Name": $("q-name").value.trim(),
       "Phone": phone.value,
       "Email": $("q-email").value.trim(),
+      "City": $("q-city").value.trim(),
       "Page": "Bathroom remodeling quote",
       "_subject": "New estimate booked: " + $("q-name").value.trim() + ", " + when,
       "_template": "table",
