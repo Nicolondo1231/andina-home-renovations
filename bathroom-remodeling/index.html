@@ -349,7 +349,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .qstep { font-weight: 700; font-size: 0.92rem; }
 .qpct { margin-left: auto; font-size: 0.85rem; color: var(--steel); font-variant-numeric: tabular-nums; }
 .qbar { height: 6px; border-radius: 6px; background: var(--stone); overflow: hidden; margin: 10px 0 18px; }
-.qbar i { display: block; height: 100%; width: 20%; background: var(--metal); border-radius: 6px; transition: width .45s cubic-bezier(.3,.8,.3,1); }
+.qbar i { display: block; height: 100%; width: 33%; background: var(--metal); border-radius: 6px; transition: width .45s cubic-bezier(.3,.8,.3,1); }
 
 .qpane { border: 0; padding: 0; margin: 0; min-width: 0; display: none; }
 .qpane.on { display: grid; gap: 10px; animation: qin .35s ease both; }
@@ -508,6 +508,14 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
 .page-consent a { color: inherit; text-decoration: underline; }
 
 /* ---------- Below the fold (bathroom landing) ---------- */
+.ty-num { display: flex; align-items: center; gap: 12px; text-align: left; background: rgba(250,248,245,.96); color: var(--ink); border-radius: 16px; padding: 14px 18px; width: 100%; font-size: 0.98rem; line-height: 1.45; box-shadow: 0 20px 50px -20px rgba(0,0,0,.7); }
+.ty-num b { white-space: nowrap; }
+.ty-num-ic { width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--metal-soft); color: #fff; display: grid; place-items: center; }
+.ty-num-ic svg { width: 20px; height: 20px; }
+.ty-options { display: grid; gap: 12px; }
+.ty-options .ty-step { text-align: center; color: #ffc99f; }
+.ty-book { width: 100%; min-height: 58px; font-size: 1.05rem; }
+.ty-next .ty-wa { margin-top: 4px; }
 .rv-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 4px; }
 .rv-track::-webkit-scrollbar { display: none; }
 .rv-slide { flex: 0 0 100%; scroll-snap-align: center; margin: 0; background: var(--white); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: grid; }
@@ -612,12 +620,22 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
     <div class="qwrap ty-wrap">
       <div class="ty-head">
         <span class="ty-check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 27l7 7 15-16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h1 id="ty-title">Your in-person estimate has been <span class="metal-text">scheduled!</span></h1>
-        <p class="ty-sub" id="ty-sub">We’ll call you shortly to confirm the day and time.</p>
+        <h1 id="ty-title">Thanks! Your request has been <span class="metal-text">received.</span></h1>
+        <p class="ty-sub" id="ty-sub">We’re ready for your project. We’ll contact you shortly to set up your free estimate.</p>
+        <div class="ty-num" id="ty-num">
+          <span class="ty-num-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+          <span>We’ll call or text you from <b>(973) 354-4488</b>. Save the number so you know it’s us.</span>
+        </div>
         <div class="ty-appt" id="ty-appt" hidden>
           <span class="ty-appt-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
           <span><strong id="ty-when"></strong><span id="ty-where"></span></span>
         </div>
+      </div>
+
+      <div class="ty-options" id="ty-options">
+        <p class="ty-step">Don’t want to wait?</p>
+        <button type="button" class="btn btn-copper ty-book" id="ty-book">Book your estimate now</button>
+        <a class="btn ty-wa" id="ty-wa-talk" href="https://wa.me/19733544488" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.5-.7-2.4-1.6-.7-.6-1.1-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4.3-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4.1 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>Talk to us on WhatsApp</a>
       </div>
 
       <div class="ty-watch">
@@ -632,7 +650,7 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
         </div>
       </div>
 
-      <div class="ty-next">
+      <div class="ty-next" id="ty-booked" hidden>
         <p class="ty-step">One last step</p>
         <h2>Confirm on WhatsApp &amp; send us photos</h2>
         <ul class="ty-list">
@@ -641,12 +659,12 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
           <li><span>3</span>Send pictures of how you’d like it to look (Pinterest, Instagram, anything)</li>
         </ul>
         <p class="ty-why">It helps us come prepared and give you a more accurate price at your estimate.</p>
-      </div>
-
-      <a class="btn ty-wa" id="ty-wa" href="https://wa.me/19733544488" target="_blank" rel="noopener">
+        <a class="btn ty-wa" id="ty-wa" href="https://wa.me/19733544488" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.5-.7-2.4-1.6-.7-.6-1.1-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4.3-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4.1 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>
         Confirm &amp; send photos on WhatsApp
       </a>
+      </div>
+
       <p class="qcall">Questions? Call us at <a href="tel:+19733544488">(973) 354-4488</a></p>
     </div>
   </section>
@@ -668,8 +686,8 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
       <div class="qcard" id="qcard">
         <div class="qtop" id="qtop">
           <button type="button" class="qback" id="qback" aria-label="Go back a step" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-          <span class="qstep" id="qstep" aria-live="polite">Step 1 of 5</span>
-          <span class="qpct" id="qpct">20%</span>
+          <span class="qstep" id="qstep" aria-live="polite">Step 1 of 3</span>
+          <span class="qpct" id="qpct">33%</span>
         </div>
         <div class="qbar" aria-hidden="true"><i id="qbar"></i></div>
 
@@ -716,8 +734,26 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
             </div>
           </fieldset>
 
-          <!-- Step 3: service address + ZIP, then the availability check -->
+          <!-- Step 3: contact, then the form is submitted -->
           <fieldset class="qpane" data-step="3">
+            <legend class="qq">Where should we contact you?</legend>
+            <label class="qlabel" for="q-name">Full name</label>
+            <input class="qin" id="q-name" name="name" autocomplete="name">
+            <p class="qerr" id="err-name" hidden></p>
+            <label class="qlabel" for="q-phone">Phone number</label>
+            <input class="qin" id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(201) 555-0123">
+            <p class="qerr" id="err-phone" hidden></p>
+            <p class="qnote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Please use a phone number that works. We’ll contact you there about your estimate.</p>
+            <label class="qlabel" for="q-email">Email</label>
+            <input class="qin" id="q-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com">
+            <p class="qerr" id="err-email" hidden></p>
+            <button type="button" class="btn btn-copper qnext" data-next="3">Submit form</button>
+            <input type="text" name="_honey" class="qhp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <p class="qerr" id="err-lead" hidden></p>
+          </fieldset>
+
+          <!-- Booking 1 of 2 (optional, from the thank-you page): address + ZIP -->
+          <fieldset class="qpane" data-step="b1">
             <legend class="qq">Where do you need us?</legend>
             <p class="qhint">The address where we’ll do your free in-person estimate.</p>
             <label class="qlabel" for="q-street">Street address</label>
@@ -729,34 +765,17 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
             <div class="qcheck" id="qcheck" hidden>
               <span class="spin" aria-hidden="true"></span><span id="qcheck-text">Checking availability in your area…</span>
             </div>
-            <button type="button" class="btn btn-copper qnext" data-next="3">Check availability</button>
+            <button type="button" class="btn btn-copper qnext" data-next="b1">Check availability</button>
           </fieldset>
 
-          <!-- Step 4: contact -->
-          <fieldset class="qpane" data-step="4">
-            <legend class="qq">Where should we contact you?</legend>
-            <label class="qlabel" for="q-name">Full name</label>
-            <input class="qin" id="q-name" name="name" autocomplete="name">
-            <p class="qerr" id="err-name" hidden></p>
-            <label class="qlabel" for="q-phone">Phone number</label>
-            <input class="qin" id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(201) 555-0123">
-            <p class="qerr" id="err-phone" hidden></p>
-            <p class="qnote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>Please use a phone number that works so we can confirm your in-person estimate.</p>
-            <label class="qlabel" for="q-email">Email</label>
-            <input class="qin" id="q-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com">
-            <p class="qerr" id="err-email" hidden></p>
-            <button type="button" class="btn btn-copper qnext" data-next="4">Continue</button>
-          </fieldset>
-
-          <!-- Step 5: pick a day and time; tapping a time books it -->
-          <fieldset class="qpane" data-step="5">
+          <!-- Booking 2 of 2: pick a day and time; tapping a time books it -->
+          <fieldset class="qpane" data-step="b2">
             <legend class="qq">Pick a day and time for your free estimate</legend>
             <p class="qhint">Tap a day, then a time. That’s it.</p>
             <div class="cal-days" id="cal-days" role="group" aria-label="Choose a day"></div>
             <p class="cal-label" id="cal-label"></p>
             <div class="cal-times" id="cal-times" role="group" aria-label="Choose a time"></div>
             <div class="qcheck" id="cal-booking" hidden><span class="spin" aria-hidden="true"></span><span id="cal-booking-text">Booking your estimate…</span></div>
-            <input type="text" name="_honey" class="qhp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <p class="qerr" id="err-send" hidden></p>
           </fieldset>
 
@@ -905,7 +924,7 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
       <a href="https://www.instagram.com/andinahomerenovations/" target="_blank" rel="noopener">Instagram</a>
       <a href="/privacy-policy.html">Privacy Policy</a><a href="/terms.html">Terms</a>
     </nav>
-    <p class="page-consent">By booking a time, you agree to receive calls and text messages from Andina Home Renovations about your estimate and appointments. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="/privacy-policy.html">Privacy Policy</a> and <a href="/terms.html">Terms</a>.</p>
+    <p class="page-consent">By submitting the form or booking a time, you agree to receive calls and text messages from Andina Home Renovations about your estimate and appointments. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. See our <a href="/privacy-policy.html">Privacy Policy</a> and <a href="/terms.html">Terms</a>.</p>
     <small>© 2026 Andina Home Renovations · General contractors serving New Jersey · andinahomerenovations.com</small>
   </div>
 </footer>
@@ -989,15 +1008,20 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
   }
   function showThankYou(info) {
     var ty = document.getElementById("thank-you");
-    if (info && info.first) {
+    var booked = !!(info && info.when);
+    if (booked) {
       document.getElementById("ty-title").innerHTML = esc(info.first) + ", your in-person estimate has been <span class=\"metal-text\">scheduled!</span>";
-      document.getElementById("ty-sub").textContent = info.when ? "We’ll call you at " + info.phone + " if anything changes." : "We’ll call you at " + info.phone + " shortly to confirm the day and time.";
-      if (info.when) {
-        document.getElementById("ty-when").textContent = info.when;
-        document.getElementById("ty-where").textContent = info.address;
-        document.getElementById("ty-appt").hidden = false;
-      }
+      document.getElementById("ty-sub").textContent = "Here are the details. We’ll reach out if anything changes.";
+      document.getElementById("ty-when").textContent = info.when;
+      document.getElementById("ty-where").textContent = info.address;
+      document.getElementById("ty-appt").hidden = false;
+    } else if (info && info.first) {
+      document.getElementById("ty-title").innerHTML = "Thanks, " + esc(info.first) + "! Your request has been <span class=\"metal-text\">received.</span>";
     }
+    document.getElementById("ty-options").hidden = booked;
+    document.getElementById("ty-booked").hidden = !booked;
+    var talk = "Hi! " + (info && info.first ? "This is " + info.name + ". " : "") + "I just sent a request for a bathroom estimate and I’d like to talk.";
+    document.getElementById("ty-wa-talk").href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(talk);
     var msg = "Hi! " + (info && info.first ? "This is " + info.name + ". " : "") + "I’m confirming my in-person bathroom estimate" + (info && info.when ? " on " + info.when : "") + (info && info.address ? " at " + info.address : "") + ". Here are some photos of my bathroom now and how I’d like it to look:";
     document.getElementById("ty-wa").href = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg);
     var box = document.getElementById("ty-video");
@@ -1016,6 +1040,16 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
     }
     ty.hidden = false;
     document.body.classList.add("ty-on");
+    if (!showThankYou.wired) {
+      showThankYou.wired = true;
+      document.getElementById("ty-book").addEventListener("click", function () {
+        lp("book-start");
+        if (!$("q-name").value.trim()) { location.href = "/bathroom-remodeling#quote"; return; }
+        ty.hidden = true; document.body.classList.remove("ty-on");
+        go("b1");
+        document.getElementById("quote").scrollIntoView();
+      });
+    }
     window.scrollTo(0, 0);
     try { if (location.pathname.indexOf("/thank-you") < 0 && /\/bathroom-remodeling\/?$/.test(location.pathname)) history.pushState({ ty: 1 }, "", "/bathroom-remodeling/thank-you"); } catch (_) {}
   }
@@ -1036,7 +1070,7 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
   } catch (e) {}
   var qform = document.getElementById("qform"), qback = document.getElementById("qback");
   var qstep = document.getElementById("qstep"), qpct = document.getElementById("qpct"), qbar = document.getElementById("qbar"), qtop = document.getElementById("qtop");
-  var TOTAL = 5, step = 1, lead = { project: "", timeline: "" };
+  var TOTAL = 3, step = 1, lead = { project: "", timeline: "" };
   /* Landing stats (see the script at the top): page loaded, device, how far they scroll, button clicks */
   function lp(e) { try { if (window.lpStat) window.lpStat(e); } catch (_) {} }
   function lpLoaded() { lp("load"); lp((window.matchMedia && matchMedia("(pointer: coarse)").matches) || innerWidth < 768 ? "dev:m" : "dev:d"); }
@@ -1060,12 +1094,13 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
     next.classList.toggle("back", !!backwards);
     next.classList.add("on");
     step = n;
-    if (n === 3 || n === 4 || n === "dq") lp(n === "dq" ? "dq" : "s" + n);
-    var done = n === "dq" || n > TOTAL;
+    if (n === 3 || n === "b1" || n === "dq") lp(n === "dq" ? "dq" : "s" + n);
+    var bk = n === "b1" || n === "b2";
+    var done = n === "dq";
     qtop.hidden = done; qbar.parentNode.hidden = done;
     qback.hidden = n === 1 || done;
-    qstep.textContent = "Step " + n + " of " + TOTAL;
-    var pct = Math.round(n / TOTAL * 100);
+    qstep.textContent = bk ? "Book your estimate · Step " + n.slice(1) + " of 2" : "Step " + n + " of " + TOTAL;
+    var pct = bk ? (n === "b1" ? 50 : 100) : Math.round(n / TOTAL * 100);
     qpct.textContent = pct + "%"; qbar.style.width = pct + "%";
     var first = next.querySelector("input.qin, textarea.qin");
     if (first && !("ontouchstart" in window)) first.focus({ preventScroll: true });
@@ -1078,7 +1113,11 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
     if (input) input.classList.toggle("bad", !!msg);
     return !msg;
   }
-  qback.addEventListener("click", function () { if (step > 1) go(step - 1, true); });
+  qback.addEventListener("click", function () {
+    if (step === "b2") go("b1", true);
+    else if (step === "b1") showThankYou(tyInfo);
+    else if (step > 1) go(step - 1, true);
+  });
 
   /* Step 1: tap an option, move on automatically */
   qform.querySelectorAll('.qpane[data-step="1"] .qopt').forEach(function (b) {
@@ -1119,7 +1158,7 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
       txt.textContent = nj ? "Good news! We have openings in your area." : "We mainly serve New Jersey, but we’ll review your request.";
       lead.zip = z;
       lp("a:zip=" + (nj ? "nj" : "out"));
-      setTimeout(function () { checking = false; box.hidden = true; go(4); }, nj ? 1000 : 1800);
+      setTimeout(function () { checking = false; box.hidden = true; go("b2"); }, nj ? 1000 : 1800);
     }, 1100);
   }
 
@@ -1135,11 +1174,11 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
   ["street", "name", "email"].forEach(function (id) { $("q-" + id).addEventListener("input", function () { err(id, ""); }); });
 
   function validate(n) {
-    if (n === 3) {
+    if (n === "b1") {
       if (err("street", $("q-street").value.trim().length < 4 ? "Please enter the street address." : "")) checkZip();
       return false;
     }
-    if (n === 4) {
+    if (n === 3) {
       var okName = err("name", $("q-name").value.trim().length < 2 ? "Please enter your name." : "");
       var okPhone = err("phone", phone.value.replace(/\D/g, "").length === 10 ? "" : "Please enter a 10-digit phone number.");
       var em = $("q-email").value.trim();
@@ -1149,7 +1188,11 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
     return true;
   }
   qform.querySelectorAll(".qnext[data-next]").forEach(function (b) {
-    b.addEventListener("click", function () { var n = +b.dataset.next; if (validate(n)) { go(n + 1); if (n === 4) sendContact(); } });
+    b.addEventListener("click", function () {
+      var n = /^\d+$/.test(b.dataset.next) ? +b.dataset.next : b.dataset.next;
+      if (!validate(n)) return;
+      if (n === 3) submitLead(); else go(n + 1);
+    });
   });
 
   /* ---------- Andina's CRM (Nevado portal) ---------- */
@@ -1157,11 +1200,11 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
      if they leave without booking, it is announced as a new lead (the portal also checks every 5 minutes). */
   var contactSent = false, bookedDone = false;
   function crmLead() {
-    var addr = $("q-street").value.trim() + ", NJ " + zip.value;
+    var addr = $("q-street").value.trim() ? $("q-street").value.trim() + ", NJ " + zip.value : "";
     return {
       name: $("q-name").value.trim(), phone: phone.value, email: $("q-email").value.trim(),
       project: lead.project === "Other" ? "bathroom project" : lead.project,
-      answers: (lead.project === "Other" ? [["Type of project", "Other"]] : []).concat([["Timeline", lead.timeline || "Not selected"], ["Address", addr]]),
+      answers: (lead.project === "Other" ? [["Type of project", "Other"]] : []).concat([["Timeline", lead.timeline || "Not selected"]]).concat(addr ? [["Address", addr]] : []),
       source: "Landing VSL", page: "Bathroom remodeling landing", utm: UTM
     };
   }
@@ -1171,6 +1214,24 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
     var body = crmLead(); body.partial = true;
     fetch(PORTAL_HOOK, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body), keepalive: true })
       .then(function (r) { if (r.ok) contactSent = true; }).catch(function () {});
+  }
+  var tyInfo = null;
+  function submitLead() {
+    if (qform.elements._honey.value) return;
+    var name = $("q-name").value.trim();
+    var data = {
+      "Project": lead.project || "Not selected",
+      "Timeline": lead.timeline || "Not selected",
+      "Name": name, "Phone": phone.value, "Email": $("q-email").value.trim(),
+      "Page": "Bathroom remodeling quote",
+      "_subject": "New bathroom lead: " + name + " (" + (lead.project || "Bathroom") + ")",
+      "_template": "table", "_captcha": "false", "_replyto": $("q-email").value.trim()
+    };
+    sendContact();
+    fetch("https://formsubmit.co/ajax/" + LEAD_EMAIL, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data), keepalive: true }).catch(function () {});
+    lp("submitted");
+    tyInfo = { first: name.split(" ")[0], name: name, phone: phone.value };
+    showThankYou(tyInfo);
   }
   function leftWithoutBooking() {
     if (!contactSent || bookedDone || !PORTAL_HOOK) return;
@@ -1194,7 +1255,7 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
   }
   /* Enter moves forward instead of submitting early */
   qform.addEventListener("keydown", function (e) {
-    if (e.key !== "Enter" || e.target.tagName === "TEXTAREA" || step >= TOTAL) return;
+    if (e.key !== "Enter" || e.target.tagName === "TEXTAREA" || step === "dq" || step === "b2") return;
     e.preventDefault();
     var b = pane(step).querySelector(".qnext"); if (b) b.click();
   });
