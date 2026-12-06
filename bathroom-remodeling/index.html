@@ -1227,8 +1227,8 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
   });
 
   /* ---------- Andina's CRM (Nevado portal) ---------- */
-  /* The contact info goes in as soon as it is filled in. If they book, the CRM gets the estimate;
-     if they leave without booking, it is announced as a new lead (the portal also checks every 5 minutes). */
+  /* Submitting the form creates the lead in the CRM right away (new lead: notification and first text).
+     If they book afterwards from the thank-you page, the same lead moves to "Booked" with the estimate. */
   var contactSent = false, bookedDone = false;
   function crmLead() {
     var addr = $("q-street").value.trim() ? $("q-street").value.trim() + ", NJ " + zip.value : "";
@@ -1242,7 +1242,7 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
   function sendContact() {
     if (!bookedDone) { trackLead(); lp("contact"); }
     if (!PORTAL_HOOK || bookedDone) return;
-    var body = crmLead(); body.partial = true;
+    var body = crmLead();   /* a full lead, not a partial one held until they leave */
     fetch(PORTAL_HOOK, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(body), keepalive: true })
       .then(function (r) { if (r.ok) contactSent = true; }).catch(function () {});
   }
