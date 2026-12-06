@@ -600,8 +600,8 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
 .qsubq { text-align: center; color: var(--steel); font-size: 1rem; margin: -4px 0 4px; }
 .qpane[data-step="3"] .qq { text-align: center; width: 100%; }
 .qmini { font-size: 0.82rem; color: var(--steel); text-align: center; }
-#quote.qhero::before { background: linear-gradient(180deg, rgba(10,8,7,.62) 0%, rgba(10,8,7,.38) 30%, rgba(10,8,7,.32) 55%, rgba(10,8,7,.6) 85%, rgba(10,8,7,.85) 100%); }
-#quote .qhero-lux img { object-position: 50% 35%; animation: qdrift 20s ease-out both; }
+#quote.qhero::before, #thank-you.qhero::before { background: linear-gradient(180deg, rgba(10,8,7,.62) 0%, rgba(10,8,7,.38) 30%, rgba(10,8,7,.32) 55%, rgba(10,8,7,.6) 85%, rgba(10,8,7,.85) 100%); }
+#quote .qhero-lux img, #thank-you .qhero-lux img { object-position: 50% 35%; animation: qdrift 20s ease-out both; }
 #quote .qintro::before { display: none; }
 @media (min-width: 760px) { #quote .qhero-lux img { object-position: 50% 45%; } }
 .qsub.qlead { color: #ffffff; font-size: 1.05rem; font-weight: 500; line-height: 1.5; max-width: 34ch; }
@@ -638,7 +638,7 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
 
 <main id="top">
   <section class="qhero ty" id="thank-you" hidden>
-    <div class="qhero-bg" aria-hidden="true"><img src="/images/dark-marble.webp" alt=""></div>
+    <div class="qhero-bg qhero-lux" aria-hidden="true"><img src="/images/bath-luxury-bg.webp" alt=""></div>
     <div class="qwrap ty-wrap">
       <div class="ty-head">
         <span class="ty-check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 27l7 7 15-16" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -654,12 +654,6 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
         </div>
       </div>
 
-      <div class="ty-options" id="ty-options">
-        <p class="ty-step">Don’t want to wait?</p>
-        <button type="button" class="btn btn-copper ty-book" id="ty-book">Book your estimate now</button>
-        <a class="btn ty-wa" id="ty-wa-talk" href="https://wa.me/19733544488" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.5-.7-2.4-1.6-.7-.6-1.1-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4.3-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4.1 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>Talk to us on WhatsApp</a>
-      </div>
-
       <div class="ty-watch">
         <p class="ty-before">Before we go, watch this</p>
         <span class="ty-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5 12l7 7 7-7"/></svg></span>
@@ -670,6 +664,12 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
           <span class="ty-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
           <p>Watch this before we do your in-person estimate</p>
         </div>
+      </div>
+
+      <div class="ty-options" id="ty-options">
+        <p class="ty-step">Don’t want to wait?</p>
+        <button type="button" class="btn btn-copper ty-book" id="ty-book">Book your estimate now</button>
+        <a class="btn ty-wa" id="ty-wa-talk" href="https://wa.me/19733544488" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.5-.7-2.4-1.6-.7-.6-1.1-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4.3-.4v-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4.1 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg>Talk to us on WhatsApp</a>
       </div>
 
       <div class="ty-next" id="ty-booked" hidden>
