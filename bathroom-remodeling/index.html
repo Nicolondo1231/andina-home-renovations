@@ -606,6 +606,13 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
 @media (min-width: 760px) { #quote .qhero-lux img { object-position: 50% 45%; } }
 .qsub.qlead { color: #ffffff; font-size: 1.05rem; font-weight: 500; line-height: 1.5; max-width: 34ch; }
 .qbadges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: -6px; }
+/* Centered questions and step label */
+.qtop { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; }
+.qtop .qback { grid-column: 1; grid-row: 1; }
+.qtop .qstep { grid-column: 2; grid-row: 1; text-align: center; }
+.qtop .qpct { grid-column: 3; grid-row: 1; margin-left: 0; text-align: right; }
+.qq { text-align: center; width: 100%; }
+.qhint, .qsubq, .cal-label { text-align: center; }
 </style>
 </head>
 <body>
