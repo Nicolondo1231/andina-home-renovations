@@ -1029,6 +1029,10 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
   function track(ev, params) { if (window.fbq && META_PIXEL_ID) fbq("track", ev, params || {}); }
   var leadTracked = false;   /* Lead once per visit: when the contact info is given, or at booking if that came first */
   function trackLead() { if (leadTracked) return; leadTracked = true; track("Lead", { content_name: "Bathroom quote" }); }
+  /* The ad set optimizes for "Schedule": it fires once, when the form is sent (most people book later, or by phone).
+     A booking on the calendar is reported apart as the custom event "EstimateBooked". */
+  var scheduleTracked = false;
+  function trackSchedule() { if (scheduleTracked) return; scheduleTracked = true; track("Schedule", { content_name: "Bathroom quote request" }); }
 
   function videoEmbed(url) {
     var m;
@@ -1259,6 +1263,7 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
       "_template": "table", "_captcha": "false", "_replyto": $("q-email").value.trim()
     };
     sendContact();
+    trackSchedule();
     fetch("https://formsubmit.co/ajax/" + LEAD_EMAIL, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(data), keepalive: true }).catch(function () {});
     lp("submitted");
     tyInfo = { first: name.split(" ")[0], name: name, phone: phone.value };
@@ -1381,7 +1386,8 @@ body.ty-on main > :not(#thank-you):not(#work):not(#reviews):not(.trust):not(#faq
       .then(function () {
         $("cal-booking").classList.add("ok"); $("cal-booking-text").textContent = "Booked!";
         trackLead(); lp("contact"); lp("booked");
-        track("Schedule", { content_name: "In-person estimate" });
+        trackSchedule();   /* only if the form did not already count it */
+        if (window.fbq && META_PIXEL_ID) fbq("trackCustom", "EstimateBooked", { content_name: "In-person estimate" });
         setTimeout(function () {
           showThankYou({ first: data.Name.split(" ")[0], name: data.Name, phone: data.Phone, address: data.Address, when: when });
         }, 600);
